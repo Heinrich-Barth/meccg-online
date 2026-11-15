@@ -731,21 +731,20 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
                             </Grid>
                         </> : <>
 
-                            <Grid size={{xs:12}} className='center padding2em1m'>
+                            <Grid size={{xs:12}} className='center padding2em1m' style={{ paddingBottom: "0" }}>
                                 <h3>Deck Selection</h3>
-                                <p>Choose a deck or click here to load/import a deck</p>
+                                {gametype === TYPE_ARDA && <React.Fragment>
+                                    <Alert severity="info">
+                                        When starting an Arda game, all cards will be assigned to their corresponding hand or separate decks automatically. 
+                                        The pool cards will be identical to every player and used as provided by the deck.
+                                    </Alert>
+                                </React.Fragment>}
                             </Grid>
                             <Grid container size={{xs:12}} className='padding2em1m'>
                                 <Grid size={{xs:12, sm:3}}  className="left" style={{ paddingRight: "0.5em" }}>
                                     {deckList.map((entry, index) => <Grid container size={{xs:12}} key={"sel_lab" + index}>
                                         <CreateLabelDiv elem={entry} idx={index} />
                                     </Grid>)}
-                                    <Grid size={{xs:12}} style={{ padding: "1em"}}>
-                                        <LoadDeckButton fullwidth={false} />
-                                    </Grid>
-                                    <Grid size={{xs:12}} style={{ padding: "1em"}}>
-                                        <ImportEditButton fullwidth={false} />
-                                    </Grid>
                                 </Grid>
                                 <Grid container size={{xs:12, sm:9}} rowSpacing={2}>
                                     {deckList.map((deckGroup, index) => {
