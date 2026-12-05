@@ -305,7 +305,7 @@ export class ServerInstance {
                 socket.auth = true;
                 socket.room = room;
                 socket.userid = data.userId;
-                socket.username = data.dispayName;
+                socket.username = data.displayName;
                 socket.joined = data.joined;
                 next();
                 return;
