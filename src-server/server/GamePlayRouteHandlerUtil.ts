@@ -142,11 +142,17 @@ export default class GamePlayRouteHandlerUtil
     sanatiseCookieValue(value:any)
     {
         if (typeof value !== "string" ||
+            value.trim() === "" ||
+            value.indexOf("<") !== -1 ||
+            value.indexOf(">") !== -1 ||
             value.indexOf("\"") !== -1 || 
             value.indexOf("'") !== -1 || 
             value.indexOf("\t") !== -1 || 
             value.indexOf(" ") !== -1 || 
             value.indexOf(";") !== -1 || 
+            value.indexOf("`") !== -1 ||
+            value.indexOf("\\") !== -1 ||
+            value.indexOf("\r") !== -1 ||
             value.indexOf("\n") !== -1)
             return UTILS.generateFlatUuid();
         else
