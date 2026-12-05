@@ -1,4 +1,5 @@
 import { getRootFolder } from "../Configuration";
+import * as crypto from "crypto";
 import Logger from "../Logger";
 import * as fs from "fs";
 
@@ -57,29 +58,12 @@ export default class PlayerDices {
     static #diceList = getDiceNames();
 
     /**
-     * Random number [1-nMax]
-     */
-    #getRandom(nMax:number)
-    {
-        if (nMax === undefined || nMax < 1)
-            nMax = 6;
-
-        return Math.floor(Math.random() * nMax) + 1;
-    }
-
-    /**
       * Obtain dice roll
       * @returns Number between [1-6]
       */
     roll()
     {
-        const nTimes = this.#getRandom(10);
-            
-        let _res = 6;
-        for (let i = 0; i < nTimes; i++)
-            _res = this.#getRandom(6);
-
-        return _res;
+        return crypto.randomInt(1, 7);
     }
 
     getStats()
