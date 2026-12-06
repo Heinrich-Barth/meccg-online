@@ -134,6 +134,21 @@ const GameBuilder = {
         }
     },
 
+    updateHandCardSpace(size)
+    {
+        if (document.body.getAttribute("data-is-watcher") === "true")
+            return;
+
+        const container = document.getElementById("playercard_hand_container");
+        if (container === null)
+            return pElement;
+
+        if (!size || size <= 10)
+            container.classList.remove("playercard-hand-container-spacer-small");
+        else
+            container.classList.add("playercard-hand-container-spacer-small");
+    },
+
     isVisitor : function()
     {
         return GameBuilder._isVisitor;
@@ -550,7 +565,7 @@ const GameBuilder = {
     },
 
     initRestEndpoints : function()
-    {            
+    {
         document.getElementById("draw_card").onclick = GameBuilder.onDrawNewCardToHand;
 
         MeccgApi.addListener("/game/card/draw", function(bIsMe, jData)
@@ -742,6 +757,8 @@ const GameBuilder = {
                 TaskBarCards.SetPileSize(div.querySelector("a.victory span"), playload.victory);
                 TaskBarCards.SetPileSize(div.querySelector("a.hand span"), playload.hand);
                 document.getElementById("draw_card_count").innerText = playload.hand;
+
+                GameBuilder.updateHandCardSpace(playload.hand);
             }
             
             GameBuilder.CompanyManager.updateHandSize(playload.player, playload.hand, playload.playdeck);

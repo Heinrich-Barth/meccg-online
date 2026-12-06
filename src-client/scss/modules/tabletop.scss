@@ -521,6 +521,14 @@ body.table-companies-breakline .companies {
         }
     }
 
+    .playercard-hand-container-spacer-small .card-hand {
+        margin-left: -60px !important;
+
+        &:first-of-type {
+            margin-left: 0 !important;
+        }
+    }
+
     .card-facedown img {
         transform: rotate(180deg);
     }
@@ -1495,7 +1503,9 @@ div.card[data-token="10"]:after {
 }
 
 body:not(.on-drag-event-generic) .playercard-hand-container .card-hand {
-    transform-origin: center 350%;
+    &:not(:first-of-type) {
+        transform-origin: center 250%;
+    }
 }
 
 .preview-left.preview-top,
