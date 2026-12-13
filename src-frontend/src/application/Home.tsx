@@ -58,7 +58,7 @@ const listActiveGames = function (list: ActiveGame[], sampleRooms: SampleRoom[],
                         {game.arda && <div className="room-image-game-type">Arda</div>}
                     </div>
                 </Grid>
-                <Grid size={{xs:7}} className="room-game-list-details">
+                <Grid size={{xs:7}} className="room-game-list-details" sx={{ alignSelf: "center" }}>
                     <h3 style={{ marginBottom: 0}}>{game.room} <span className="game-duration fa fa-clock-o"> {calcDuration(game.duration)}</span></h3>
                     <PrintPlayers players={game.players} />
                 </Grid>
