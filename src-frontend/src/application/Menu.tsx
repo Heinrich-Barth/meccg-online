@@ -239,7 +239,7 @@ export default function Menu(props: { onMenuChange: Function, username:string, h
         <>
             <Stack direction="row" spacing={2} sx={{justifyContent:"flex-end"}} className="paddingRight1em paddingTop1em">
                 <Button onClick={() => props.onMenuChange(MenuSelection.Preferences)} title={Dictionary("frontend.configuration", "Settings")}>
-                    <Badge badgeContent={props.hasUsername ? "" : "?"}>
+                    <Badge badgeContent={props.hasUsername ? "" : "?"} sx={{alignItems: "center"}}>
                         <Avatar alt={props.avatarCode} src={props.avatarImage ? props.avatarImage : BACKSIDE_IMAGE} className="avatar-container" />
                         {props.username === "" ? <>Set your player name</> : <>Welcome, <b>{props.username}</b></>}
                     </Badge>
