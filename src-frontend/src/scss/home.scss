@@ -11,7 +11,7 @@
 
     list-style-type: none;
     display: block;
-    margin-bottom: 0;
+    margin: 0;
 
     li {
         
@@ -112,14 +112,8 @@
 
 .room-game-list {
 
-    .room-game-list-details
-    {
-        padding-left: 1em;
-
-    }
     h3 {
         font-variant: small-caps;
-        margin: 2px 0;
     }
 
     &:hover {

@@ -3,7 +3,7 @@ import React from "react";
 import StyleIcon from '@mui/icons-material/Style';
 import TextField from '@mui/material/TextField';
 import MeccgLogo from "../components/MeccgLogo";
-import FetchActiveGames, { ActiveGame } from "../operations/FetchActiveGames";
+import FetchActiveGames, { ActiveGame, ActivePlayer } from "../operations/FetchActiveGames";
 import FetchSampleRooms, { SampleRoom } from "../operations/FetchSampleRooms";
 import FetchDeckList from "../operations/FetchDeckLists";
 import { BACKSIDE_IMAGE, DeckEntry } from "./Types";
@@ -28,69 +28,60 @@ const calcDuration = function (time: number) {
     return min + "min";
 }
 
-const getGameType = function (game: ActiveGame) {
-    if (game.single)
-        return "Solo";
-    else if (game.arda)
-        return "Arda";
-    else
-        return "Standard | DC";
+const PrintPlayers = function(props:{players:ActivePlayer[]})
+{
+    if (props.players.length === 0)
+        return <></>;
+    else if (props.players.length === 1)
+        return <>{props.players[0].name}</>
+
+    return <>{props.players.map((player, key) => <React.Fragment key={player.name+key}>
+        {key=== 0 ? "" : " vs "}{player.name} ({player.score < 0 ? 0 : player.score})
+    </React.Fragment>)}</>
+
 }
 
 const listActiveGames = function (list: ActiveGame[], sampleRooms: SampleRoom[], onJoin: Function, onWatch: Function) {
     if (list.length === 0)
         return <></>;
 
-    return <Grid container size={{xs:12}} columnSpacing={1} rowSpacing={0} className="paddingTop4em paddingLeft2em paddingRight2em">
+    return <Grid container size={{xs:10}} columnSpacing={1} rowSpacing={0} className="paddingTop4em paddingLeft2em paddingRight2em">
         <Grid size={{xs:12}} style={{textAlign:"center"}}>
             <h2><span data-translation="home.currentgames">Current Games</span></h2>
             <p className="center" data-translation="home.clickongame">Click on a game to join or watch</p>
         </Grid>
-        {list.map((game, key) => <Grid size={{xs:12,lg:5}} className="room-game-list blue-box paddingRight1em" key={"room" + key} >
+        {list.map((game, key) => <Grid size={{xs:12}} className="room-game-list blue-box paddingRight1em" key={"room" + key} >
             <Grid container>
-                <Grid size={{xs:4, md:3}}>
+                <Grid size={{xs:2}}>
                     <div className="room-image room-image-game">
                         <img src={getRoomImage(game.room, sampleRooms)} decoding="async" alt="ambience" />
-                        <div className="room-image-game-type">{getGameType(game)}</div>
+                        {game.arda && <div className="room-image-game-type">Arda</div>}
                     </div>
                 </Grid>
-                <Grid size={{xs:8,md:9}} className="room-game-list-details">
-                    <h3>{game.room} <span className="game-duration fa fa-clock-o"> {calcDuration(game.duration)}</span></h3>
-                    <Grid container>
-                        <Grid size={{xs:12,md:6}}>
-                            <ul className="player-list">
-                                {game.players.map((player, key) => <li key={key}> {player.name} ({player.score < 0 ? 0 : player.score})</li>)}
-                            </ul>
-                        </Grid>
-                        <Grid size={{xs:12,md:2}}>
-                            <ul className="avatar-list">
-                                {game.avatars.map((src, key) => <li key={key}><img decoding="async" src={src} alt="avatar" /></li>)}
-                            </ul>
-                        </Grid>
-                        <Grid size={{xs:12, md:4}} sx={{alignContent:"center"}}>
-                            <Grid container rowSpacing={2}>
-                                <Grid size={{xs:12}}>
-                                    <Button 
-                                        disabled={!game.accessible || game.single} 
-                                        startIcon={<AddBoxIcon />} 
-                                        fullWidth 
-                                        variant={!game.accessible ? "outlined" : "contained"} 
-                                        onClick={() => onJoin(game.room)}
-                                    >PLAY</Button>
-                                </Grid>
-                                <Grid size={{xs:12}}>
-                                    <Button 
-                                        disabled={!game.visitors || game.single} 
-                                        startIcon={<RemoveRedEyeIcon />} 
-                                        className="marginTop1em"
-                                        variant={game.accessible ? "outlined" : "contained"} 
-                                        fullWidth 
-                                        onClick={() => onWatch(game.room)}
-                                    >WATCH</Button>
-                                </Grid>
-                            </Grid>
-                        </Grid>
-                    </Grid>
+                <Grid size={{xs:7}} className="room-game-list-details">
+                    <h3 style={{ marginBottom: 0}}>{game.room} <span className="game-duration fa fa-clock-o"> {calcDuration(game.duration)}</span></h3>
+                    <PrintPlayers players={game.players} />
+                </Grid>
+                <Grid size={{xs:1}} sx={{ alignSelf: "center" }}>
+                    <ul className="avatar-list" >
+                        {game.avatars.map((src, key) => <li key={key}><img decoding="async" src={src} alt="avatar" /></li>)}
+                    </ul>
+                </Grid>
+                <Grid size={{xs:2}} sx={{alignContent:"center", textAlign: "right"}}>
+                    <Button 
+                        disabled={!game.accessible || game.single} 
+                        startIcon={<AddBoxIcon />} 
+                        variant={!game.accessible ? "outlined" : "contained"} 
+                        onClick={() => onJoin(game.room)}
+                    >PLAY</Button>&nbsp;
+                    <Button 
+                        disabled={!game.visitors || game.single} 
+                        startIcon={<RemoveRedEyeIcon />} 
+                        className="marginTop1em"
+                        variant={game.accessible ? "outlined" : "contained"} 
+                        title="Watch" 
+                        onClick={() => onWatch(game.room)}
+                    />
                 </Grid>
             </Grid>
         </Grid>
