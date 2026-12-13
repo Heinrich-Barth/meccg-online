@@ -16,7 +16,6 @@ import AddBoxIcon from '@mui/icons-material/AddBox';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import EditIcon from '@mui/icons-material/Edit';
 import { Navigate } from "react-router-dom";
-import FetchServerInfo, { ServerInfo } from "../operations/FetchServerInfo";
 import Autosave from "../components/Autosave";
 import JourneyToLure from "../components/JourneyToLure";
 
