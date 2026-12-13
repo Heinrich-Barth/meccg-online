@@ -437,9 +437,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
                                 <span className={'deck-label-' + labelColor}>{deck.name}</span>
                             </span>
                         </h3>
-                        
                         Deck: {meta?.resources} / {meta?.hazards} 
-                        <br/>Total: {countTotal(meta)}
                     </Grid>
                     <Grid size={{xs:2}} sx={{ alignContent:"center", paddingRight: "1em" }}>
                         <Button

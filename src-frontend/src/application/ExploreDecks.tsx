@@ -104,40 +104,30 @@ export default function ExploreDecks() {
         const imgAvatarClass = meta.avatar !== "" ? "" : "avatar-backside";
 
         return (
-            <Grid size={{xs:12,lg:6,xl:4}} className="room-game-list paddingRight1em" key={indexKey} data-deck-id={_deckid} data-deck-name={key} data-deck-group={deck.name.toLowerCase()} id={_deckid}>
+            <Grid size={{xs:12}} className="room-game-list paddingRight1em" key={indexKey} data-deck-id={_deckid} data-deck-name={key} data-deck-group={deck.name.toLowerCase()} id={_deckid}>
                 <Grid container className='blue-box'>
-                    <Grid size={{xs:4, md:3}}>
+                    <Grid size={{xs:2}}>
                         <div className="room-image room-image-game">
                             <img src={imgAvatar} alt={"avatar"} className={imgAvatarClass} decoding="async" />
                         </div>
                     </Grid>
-                    <Grid size={{xs:8, md:9}} className='paddingBottom1em paddingLeft1em'>
-                        <h3>{key}</h3>
-                        <Grid container>
-                            <Grid size={{xs:12,md:8}}>
-                                <p>
-                                    Deck: {meta?.resources} / {meta?.hazards}
-                                    <br />Characters: {meta?.character}
-                                    <br />Sideboard: {meta?.sideboard}
-                                </p>
-                            </Grid>
-                            <Grid size={{xs:12,md:4}} sx={{alignContent:"center"}}>
-                                <Button 
-                                    onClick={() => { viewDeckId === _deckid ? viewDeckById("") : viewDeckById(_deckid) }} title={Dictionary("home.lookatdeck", "Look at deck")}
-                                    className='buttonLeft'
-                                    variant='contained'
-                                    startIcon={viewDeckId === _deckid ? <VisibilityIcon /> : <RemoveRedEyeOutlinedIcon />}
-                                >
-                                    {Dictionary("frontend.decklist.view", "View")}
-                                </Button>
-                            </Grid>
-                        </Grid>
+                    <Grid size={{xs:8}} sx={{ alignContent:"center" }}>
+                        <h3>{key}
+                            <span className='deck-label'>
+                                <span className={'deck-label-' + labelColor}>{deck.name}</span>
+                            </span>
+                        </h3>
+                        Deck: {meta?.resources} / {meta?.hazards} 
                     </Grid>
-
-                    <Grid size={{xs:12}} className='paddingBottom1em paddingLeft1em'>
-                        <div className='deck-label'>
-                            <span className={'deck-label-' + labelColor}>{deck.name}</span>
-                        </div>
+                    <Grid size={{xs:1}} sx={{ alignContent:"center", paddingRight: "1em" }}>
+                        <Button 
+                            onClick={() => { viewDeckId === _deckid ? viewDeckById("") : viewDeckById(_deckid) }}
+                            className='buttonLeft'
+                            variant='contained'
+                            startIcon={viewDeckId === _deckid ? <VisibilityIcon /> : <RemoveRedEyeOutlinedIcon />}
+                        >
+                            {Dictionary("frontend.decklist.view", "View")}
+                        </Button>
                     </Grid>
                 </Grid>
             </Grid>
