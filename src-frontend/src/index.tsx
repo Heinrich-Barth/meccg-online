@@ -6,7 +6,7 @@ import './scss/application.scss';
 
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
-import { grey, teal } from '@mui/material/colors';
+import { grey } from '@mui/material/colors';
 import { SetDefaultUsername } from './components/Preferences';
 import { CheckIfLoggedin } from './operations/SubmitAnswer';
 import { LoadDictionary } from './components/Dictionary';
@@ -23,9 +23,9 @@ const darkTheme = createTheme({
         mode: 'dark',
         ...{
             // palette values for dark mode
-            primary: teal,
+            primary: grey,
             text: {
-                primary: '#fff',
+                primary: '#eeeae8',
                 secondary: grey[500],
             },
         }
