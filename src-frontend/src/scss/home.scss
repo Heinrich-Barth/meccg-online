@@ -44,16 +44,16 @@
 
 .room-image {
     position: relative;
-    height: 130px;
-    max-width: 130px;
+    height: 100px;
+    max-width: 100px;
     width: 100%;
     overflow: hidden;
     border-radius: 5%;
     border: 2px solid #000;
 
     &.room-image-choose img {
-        scale: 1.5;
-        top: 3px;
+        top: -15px;
+        left: -30px;
     }
 
     .room-image-game-type
@@ -101,7 +101,7 @@
         }
 
         &.room-image-choose img {
-            scale: 1.7;
+            scale: 1.3;
         }
 
         .room-image-edit {
@@ -182,6 +182,10 @@
     .deck-label-yellow {
         background-color: #346357;
     }
+}
+
+h3 .deck-label {
+    font-size: 0.6em;
 }
 
 .cardbrowser {

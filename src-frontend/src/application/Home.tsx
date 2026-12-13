@@ -322,18 +322,18 @@ export default function Home() {
                 <Grid size={{xs:10, md:8}} className="center paddingBottom3em">
                     {MeccgLogo()}
                 </Grid>
-                <Grid size={{xs:10, sm:8, lg:6}} className={"center"}>
+                <Grid size={{xs:10, sm:8}} className={"center"}>
                     <h1 data-translation="home.startgame">{Dictionary("home.startgame", "Start a game")}</h1>
                     <p className="center padBottom10" data-translation="home.choosegame">{Dictionary("home.choosegame", "Choose your game name and click on Continue & choose deck or check out how to play")}</p>
 
                     <Grid container sx={{justifyContent:"center"}}>
-                        <Grid size={{xs:4, md:3}}>
+                        <Grid size={{xs:2, sm:2}}>
                             <div className="room-image room-image-choose" onClick={() => setChooseRoom(true)}>
                                 <img src={roomImagUri !== "" ? roomImagUri : BACKSIDE_IMAGE} alt="Ambience room" decoding="async" />
                                 <span className="room-image-edit"><EditIcon /></span>
                             </div>
                         </Grid>
-                        <Grid size={{xs:12, sm:8}} className="room-text">
+                        <Grid size={{xs:8}} className="room-text">
                             <Grid container rowSpacing={1} columnSpacing={2}>
                                 <Grid size={{xs:12}} className="room-text-container">
                                     <TextField id="enter_room" value={roomName} onChange={(e) => setRoomName(e.target.value.trim())} fullWidth label={Dictionary("frontend.gamename", "Your game name")} placeholder={Dictionary("frontend.gamename", "Your game name") + " (a-zA-Z0-9)"} variant="filled" />
