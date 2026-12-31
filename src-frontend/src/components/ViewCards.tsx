@@ -154,19 +154,19 @@ function CheckboxListApplied(list: string[], label: string, values:string[], onC
 }
 function CheckboxList(list: string[], label: string, values:string[], onChange: Function) {
     if (list.length === 0)
-        return <></>
+        return <React.Fragment />
 
-    return <Grid container size={{xs:12}}>
-        <Grid size={{xs:12, sm:1}}><Typography variant="caption">{label}</Typography></Grid>
-        <Grid size={{xs:12, sm:1}}>
-            {list.map((value, i) => <Chip 
+    return <Grid container size={{xs:12, sm:2}} sx={{ alignContent: "start"}} rowSpacing={1}>
+        <Grid size={{xs:12}}><Typography variant="caption">{label}</Typography></Grid>
+        
+            {list.map((value, i) => <Grid size={{xs:12}} key={label+i} ><Chip 
                 variant={values.includes(value) ? "filled" : "outlined"}
-                key={label+i} 
                 className="filter-chip"
                 label={value} 
+                icon={values.includes(value) ? <CancelIcon /> : <></>}
                 onClick={() => onChange(value)} 
-            />)}
-        </Grid>
+            /></Grid>)}
+        
     </Grid>
 }
 function CheckboxListSetApplied(list: ISetInformation[], label: string, value:string[], onChange: Function) {
@@ -435,7 +435,7 @@ const RenderDrawer = function(props:{
       >
         <Grid container rowSpacing={1} style={{ padding: "1em"}}>
             <Grid size={{xs:4}}>
-                <Button startIcon={<ChevronLeftIcon />} onClick={() => props.closeDrawer()} variant="text">Close filter</Button>
+                <Button startIcon={<ChevronLeftIcon />} onClick={() => props.closeDrawer()} variant="text">Close / apply filter</Button>
             </Grid>
             <Grid size={{xs:8}}>
                 {props.resultSize} card(s) match your current filter settings.
@@ -450,40 +450,37 @@ const RenderDrawer = function(props:{
                     placeholder="Seach by title" />
 
             </Grid>
-            <Grid size={{xs:7}}>
+            <Grid size={{xs:12}}>
                 You can click on as many filters as you want to refinde your list
             </Grid>
-            <Grid size={{xs:5}}>
-                
-            </Grid>
             {g_pSets.length > 0 && (
-                <Grid size={{xs:12}}>
+                <React.Fragment>
                     {CheckboxListSet(g_pSets, "Set", props.searchParams.set, (e: string) => props.onSelectSet(e))}
-                </Grid>
+                </React.Fragment>
             )}
             {g_pFilters && (<>
                 {g_pFilters.alignment && (
-                    <Grid size={{xs:12}}>
+                    <React.Fragment>
                         {CheckboxList(g_pFilters.alignment, "Alignment", props.searchParams.alignment, (e: string) => props.onSelectAlignment(e))}
-                    </Grid>
+                    </React.Fragment>
                 )}
                 {g_pFilters.type && (
-                    <Grid size={{xs:12}}>
+                    <React.Fragment>
                         {CheckboxList([...g_pFilters.type, "Resource (Stage only)"], "Type", props.searchParams.type, (e: string) => props.onSelectType(e))}
-                    </Grid>
+                    </React.Fragment>
                 )}
                 {g_pFilters.secondaries && (
-                    <Grid size={{xs:12}}>
+                    <React.Fragment>
                         {CheckboxList(g_pFilters.secondaries, "Specific", props.searchParams.secondary, (e: string) => props.onSelectSpecific(e))}
-                    </Grid>
+                    </React.Fragment>
                 )}
             </>)}
-            <Grid size={{xs:12}}>
+            <React.Fragment>
                 {CheckboxList(g_sSkills, "Skills", props.searchParams.skill, (e: string) => props.onSelectSkill(e))}
-            </Grid>
-            <Grid size={{xs:12}}>
+            </React.Fragment>
+            <React.Fragment>
                 {CheckboxList(g_sKeywords, "Keywords", props.searchParams.keyword, (e: string) => props.onSelectKeywords(e))}
-            </Grid>
+            </React.Fragment>
         </Grid>
       </Drawer>
 }
