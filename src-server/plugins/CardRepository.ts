@@ -229,6 +229,26 @@ export default class CardRepository {
         Logger.info("\t- Avatars: " + nCount);
     }
 
+    #mergeRace()
+    {
+        for (const card of this.#raw)
+        {
+            if (!card.Race || card.isQuest)
+                continue;
+
+            const race = card.Race.toLowerCase();
+
+            if (!card.keywords || !Array.isArray(card.keywords))
+            {
+                card.keywords = [race];
+                continue;
+            }
+
+            if (!card.keywords.includes(race))
+                card.keywords.push(race);
+        }
+    }
+
     identifyQuests()
     {
         let nCount = 0;
@@ -470,6 +490,7 @@ export default class CardRepository {
         this.#identifyAvatars();
         this.#identifyStageCards();
         this.identifyUnderdeeps();
+        this.#mergeRace();
         this.integrityCheck();
         this.sort();
         this.addIndices();
