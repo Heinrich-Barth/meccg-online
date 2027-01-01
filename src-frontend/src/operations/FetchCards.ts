@@ -58,6 +58,10 @@ export type CardFilters = {
     resources: string[];
 }
 
+export type CardTexts = {
+    [code:string]:string;
+}
+
 export async function FetchFilters()
 {
     try
@@ -82,6 +86,23 @@ export async function FetchFilters()
         hazards: [],
         resources: []
     }
+}
+
+export async function FetchCardTexts() {
+
+    try {
+        const response = await fetch(PROXY_URL+"/data/list/texts");
+        if (!response.ok)
+            throw new Error("Invalid response");
+
+        const cards:CardTexts = await response.json();
+        return cards;
+    }
+    catch (err) {
+        console.error(err);
+    }
+
+    return {};
 }
 
 export default async function FetchCards() {

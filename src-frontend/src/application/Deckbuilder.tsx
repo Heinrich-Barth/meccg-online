@@ -12,7 +12,7 @@ import Paper from '@mui/material/Paper';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import BackHandIcon from '@mui/icons-material/BackHand';
 import CloseIcon from '@mui/icons-material/Close';
-import FetchCards, { CardData } from "../operations/FetchCards";
+import FetchCards, { CardData, FetchCardTexts } from "../operations/FetchCards";
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import MapIcon from '@mui/icons-material/Map';
 import NoteAddIcon from '@mui/icons-material/NoteAdd';
@@ -771,8 +771,16 @@ const loadData = async function () {
         await FetchFrenchImageUrl();
         
         const cards = await FetchCards();
-        for (let card of cards)
+        const texts = await FetchCardTexts();
+
+        for (const card of cards)
+        {
+            const text = texts[card.code];
+            if (!card.text && text)
+                card.text = text;
+
             g_pCards[card.code] = card;
+        }
 
         InitCustomDeck();
     }

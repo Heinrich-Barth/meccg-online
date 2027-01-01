@@ -73,6 +73,10 @@ interface TCardDeckbuilder {
     [key:string]:any
 }
 
+type TCardCodeText = {
+    [key:string]:string
+}
+
 
 
 export default class CardRepository {
@@ -87,6 +91,7 @@ export default class CardRepository {
     #stageList:string[] = [];
     #cardRepository:ICardMapCard = {};
     #minionModeCodes:string[] = [];
+    #textDeckbuilder:TCardCodeText = { }
 
     getCards()
     {
@@ -96,6 +101,11 @@ export default class CardRepository {
     getCardsDeckbuilder() 
     {
         return this.#cardsDeckbuilder;
+    }
+
+    getTextsDeckbuilder()
+    {
+        return this.#textDeckbuilder;
     }
 
     getStageCards()
@@ -491,6 +501,9 @@ export default class CardRepository {
         this.#identifyStageCards();
         this.identifyUnderdeeps();
         this.#mergeRace();
+
+        this.#loadLocalTexts();
+
         this.integrityCheck();
         this.sort();
         this.addIndices();
@@ -750,6 +763,34 @@ export default class CardRepository {
         }
 
         return cards;
+    }
+
+    #loadLocalTexts()
+    {
+        try
+        {
+            const data = fs.readFileSync("./data-local/cards/texts.json", 'utf8');
+            if (!data)
+                return;
+
+            const texts = JSON.parse(data);
+            if (!texts)
+                return;
+
+            for (const card of this.#raw)
+            {
+                if (!card.code || card.text)
+                    continue;
+
+                const text = texts[card.code];
+                if (text)
+                    this.#textDeckbuilder[card.code] = text;
+            }
+        }
+        catch(err)
+        {
+            console.warn(err);
+        }
     }
 
     onCardsReceived(list:ICard[])

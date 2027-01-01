@@ -102,6 +102,7 @@ ServerInstance.getServerInstance().get("/data/marshallingpoints", Caching.expire
  * Provide the cards
  */
 ServerInstance.getServerInstance().get("/data/list/cards", Caching.cache.jsonCallback1hrs, (_req: Request, res: Response) => res.send(CardDataProvider.getCardsDeckbuilder()).status(200));
+ServerInstance.getServerInstance().get("/data/list/texts", Caching.cache.jsonCallback1hrs, (_req: Request, res: Response) => res.send(CardDataProvider.getTextsDeckbuilder()).status(200));
 ServerInstance.getServerInstance().get("/data/list/stages", Caching.cache.jsonCallback1hrs, (_req: Request, res: Response) => res.send(CardDataProvider.getStageCards()).status(200));
 ServerInstance.getServerInstance().get("/data/list/avatars", Caching.cache.jsonCallback1hrs, (_req: Request, res: Response) => res.send(CardDataProvider.getAvatarCodes()).status(200));
 ServerInstance.getServerInstance().get("/data/list/filters", Caching.cache.jsonCallback1hrs, (_req: Request, res: Response) => res.send(CardDataProvider.getFilters()).status(200));
