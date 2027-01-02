@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Checkbox, Chip, Drawer, Fab, FormControl, FormControlLabel, FormGroup, Grid, Radio, RadioGroup, TextField, Typography } from "@mui/material";
+import { AppBar, Button, Checkbox, Chip, Drawer, Fab, FormControl, FormControlLabel, FormGroup, Grid, Radio, RadioGroup, TextField, Toolbar, Typography } from "@mui/material";
 import Backdrop from '@mui/material/Backdrop';
 import LinearProgress from '@mui/material/LinearProgress';
 import FetchCards, { CardData, CardFilters, CardImageMap, FetchCardImages, FetchFilters } from "../operations/FetchCards";
@@ -143,7 +143,7 @@ const getFlippedImage = function (code: string) {
 function CheckboxListApplied(list: string[], label: string, values:string[], onChange: Function) {
 
     return <React.Fragment>
-        {list.filter(item => values.includes(item)).map((item, n) => <Chip key={"app" + n+label} 
+        {list.filter(item => values.includes(item)).map((item) => <Chip key={"app" + item+label} 
             onClick={() => onChange(item)} 
             className="filter-chip"
             icon={<CancelIcon />}
@@ -152,19 +152,44 @@ function CheckboxListApplied(list: string[], label: string, values:string[], onC
             /> )}
     </React.Fragment>
 }
-function CheckboxList(list: string[], label: string, values:string[], onChange: Function) {
+function CheckboxList(list: string[], label: string, values:string[], onChange: Function, allowFilter = false) {
+
+    const [text, setText] = React.useState("");
+
+    const onSelection = function(val:string)
+    {
+        setText("");
+        onChange(val);
+    }
+
     if (list.length === 0)
         return <React.Fragment />
 
+    const filteredList = function()
+    {
+        if (!text.trim())
+            return list;
+
+        return list.filter(x => x.toLowerCase().includes(text));
+    }
+
     return <Grid container size={{xs:12, sm:2}} sx={{ alignContent: "start"}} rowSpacing={1}>
-        <Grid size={{xs:12}}><Typography variant="caption">{label}</Typography></Grid>
+        {<Grid size={{xs:10}}>
+            <TextField value={text} 
+                variant="standard" 
+                margin="dense" 
+                onChange={(e) => setText(e.target.value.toLowerCase())} 
+                fullWidth 
+                label={label}
+                placeholder={"Search " + label} />
+            </Grid>}
         
-            {list.map((value, i) => <Grid size={{xs:12}} key={label+i} ><Chip 
+            {filteredList().map((value) => <Grid size={{xs:12}} key={label+value} ><Chip 
                 variant={values.includes(value) ? "filled" : "outlined"}
                 className="filter-chip"
                 label={value} 
                 icon={values.includes(value) ? <CancelIcon /> : <></>}
-                onClick={() => onChange(value)} 
+                onClick={() => onSelection(value)} 
             /></Grid>)}
         
     </Grid>
@@ -433,13 +458,14 @@ const RenderDrawer = function(props:{
         open={props.open}
         onClose={() => props.closeDrawer()}
       >
-        <Grid container rowSpacing={1} style={{ padding: "1em"}}>
-            <Grid size={{xs:4}}>
+        <AppBar>
+            <Toolbar>
                 <Button startIcon={<ChevronLeftIcon />} onClick={() => props.closeDrawer()} variant="text">Close / apply filter</Button>
-            </Grid>
-            <Grid size={{xs:8}}>
-                {props.resultSize} card(s) match your current filter settings.
-            </Grid>
+                <Typography style={{ paddingLeft: "3em"}}>{props.resultSize} card(s) match your current filter settings.</Typography>
+            </Toolbar>
+        </AppBar>
+
+        <Grid container rowSpacing={1} style={{ padding: "1em", paddingTop: "5em"}}>
             <Grid size={{xs:12}}>
                 <TextField value={props.searchValue} 
                     variant="filled" 
@@ -453,34 +479,16 @@ const RenderDrawer = function(props:{
             <Grid size={{xs:12}}>
                 You can click on as many filters as you want to refinde your list
             </Grid>
-            {g_pSets.length > 0 && (
+            {CheckboxListSet(g_pSets, "Set", props.searchParams.set, (e: string) => props.onSelectSet(e))}
+            {g_pFilters && (
                 <React.Fragment>
-                    {CheckboxListSet(g_pSets, "Set", props.searchParams.set, (e: string) => props.onSelectSet(e))}
+                    {CheckboxList(g_pFilters.alignment, "Alignment", props.searchParams.alignment, (e: string) => props.onSelectAlignment(e))}
+                    {CheckboxList([...g_pFilters.type, "Resource (Stage only)"], "Type", props.searchParams.type, (e: string) => props.onSelectType(e))}
+                    {CheckboxList(g_pFilters.secondaries, "Specific", props.searchParams.secondary, (e: string) => props.onSelectSpecific(e))}
                 </React.Fragment>
             )}
-            {g_pFilters && (<>
-                {g_pFilters.alignment && (
-                    <React.Fragment>
-                        {CheckboxList(g_pFilters.alignment, "Alignment", props.searchParams.alignment, (e: string) => props.onSelectAlignment(e))}
-                    </React.Fragment>
-                )}
-                {g_pFilters.type && (
-                    <React.Fragment>
-                        {CheckboxList([...g_pFilters.type, "Resource (Stage only)"], "Type", props.searchParams.type, (e: string) => props.onSelectType(e))}
-                    </React.Fragment>
-                )}
-                {g_pFilters.secondaries && (
-                    <React.Fragment>
-                        {CheckboxList(g_pFilters.secondaries, "Specific", props.searchParams.secondary, (e: string) => props.onSelectSpecific(e))}
-                    </React.Fragment>
-                )}
-            </>)}
-            <React.Fragment>
-                {CheckboxList(g_sSkills, "Skills", props.searchParams.skill, (e: string) => props.onSelectSkill(e))}
-            </React.Fragment>
-            <React.Fragment>
-                {CheckboxList(g_sKeywords, "Keywords", props.searchParams.keyword, (e: string) => props.onSelectKeywords(e))}
-            </React.Fragment>
+            {CheckboxList(g_sSkills, "Skills", props.searchParams.skill, (e: string) => props.onSelectSkill(e), true)}
+            {CheckboxList(g_sKeywords, "Keywords", props.searchParams.keyword, (e: string) => props.onSelectKeywords(e), true)}
         </Grid>
       </Drawer>
 }
