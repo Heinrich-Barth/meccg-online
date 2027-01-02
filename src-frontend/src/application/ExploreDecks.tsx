@@ -59,6 +59,7 @@ export default function ExploreDecks() {
     const [viewDeckId, setViewDeckId] = React.useState("");
     const [currentDeckGroup, setCurrentDeckGroup] = React.useState("");
     const [showCardList, setShowCardList] = React.useState<DeckCards|null>(null)
+    const [showCardDeckId, setShowCardDeckId] = React.useState("");
     const [showCardDeckName, setShowCardDeckName] = React.useState("");
 
     const viewDeckById = function (deckid: string, name = "") {
@@ -67,6 +68,7 @@ export default function ExploreDecks() {
         }
 
         setShowCardDeckName(name);
+        setShowCardDeckId(deckid);
         const val = CachedDecks[deckid];
         if (val) {
             setShowCardList(val);
@@ -217,6 +219,7 @@ export default function ExploreDecks() {
                     sideboard={showCardList.sideboard}
                     sites={showCardList.sites}
                     onClose={() => setShowCardList(null)}
+                    id={showCardDeckId}
                 />
             )}
         </React.Fragment>

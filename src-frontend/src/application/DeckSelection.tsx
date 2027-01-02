@@ -156,7 +156,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
     const [snachMessage, setSnachMessage] = React.useState("");
     const [showCardList, setShowCardList] = React.useState<DeckCards|null>(null)
     const [showCardDeckName, setShowCardDeckName] = React.useState("");
-
+    const [showCardDeckId, setShowCardDeckId] = React.useState("");
     const [showCustomDeck, setShowCustomDeck] = React.useState(false);
     const [textPool, setTextPool] = React.useState("");
     const [textDeck, setTextDeck] = React.useState("");
@@ -279,6 +279,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
             return;
 
         setShowCardDeckName(name);
+        setShowCardDeckId(deckid);
         const val = CachedDecks[deckid];
         if (val) {
             setShowCardList(val);
@@ -762,6 +763,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
                         sideboard={showCardList.sideboard}
                         sites={showCardList.sites}
                         onClose={() => setShowCardList(null)}
+                        id={showCardDeckId}
                     />
                 )}
             </Dialog>

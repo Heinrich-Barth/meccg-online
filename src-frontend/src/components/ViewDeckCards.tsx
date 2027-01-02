@@ -8,6 +8,8 @@ import Dictionary from './Dictionary';
 import FetchCards, { CardData, CardImageMap, FetchCardImages } from "../operations/FetchCards";
 import { DeckCardsEntry } from '../application/Types';
 import RenderCardPreview, { GetImagePreviewDataByImageUri, ImagePreviewInfo } from './CardZoom';
+import { Close, SaveAltOutlined } from '@mui/icons-material';
+import { FetchDeckById } from '../operations/FetchDeckLists';
 
 type CardDataMap = {
     [code:string]: CardData;
@@ -202,7 +204,29 @@ type DeckCardEntry = {
     image: string;
 }
 
-export default function ViewDeckCards({ name, imageMap, notes, deck, pool, sideboard, sites, onClose }: { imageMap: any, notes:string, deck:DeckCardsEntry, pool:DeckCardsEntry, sideboard:DeckCardsEntry, sites:DeckCardsEntry, onClose: Function, name:string }) {
+const performDownload = function(text:string)
+{
+    if (!text)
+        return;
+
+    try
+    {
+        const blob = new Blob([text], { type: "text/plain"});
+        const downloadelem = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        downloadelem.href = url;
+        downloadelem.download = "deck.meccg";
+        downloadelem.click();
+        downloadelem.remove();
+        window.URL.revokeObjectURL(url);
+    }
+    catch (err)
+    {
+        console.error(err);
+    }
+}
+
+export default function ViewDeckCards({ name, imageMap, notes, deck, pool, sideboard, sites, onClose, id }: { imageMap: any, notes:string, deck:DeckCardsEntry, pool:DeckCardsEntry, sideboard:DeckCardsEntry, sites:DeckCardsEntry, onClose: Function, name:string, id:string }) {
 
     const [, setCardData] = React.useState<CardDataMap>({ });
     const [sectionPool, setSectionPool] = React.useState<DeckCardEntry[]>([]);
@@ -210,6 +234,14 @@ export default function ViewDeckCards({ name, imageMap, notes, deck, pool, sideb
     const [secionSB, setSecionSB] = React.useState<DeckCardEntry[]>([]);
     const [secionSites, setSecionSites] = React.useState<DeckCardEntry[]>([]);
     const [previewCard, setPreviewCard] = React.useState<ImagePreviewInfo|null>(null);
+
+    const onDownload = function()
+    {
+        FetchDeckById(id)
+            .then(r => r.deck)
+            .then(performDownload)
+            .catch(console.error);
+    }
 
     React.useEffect(() => {
 
@@ -275,7 +307,10 @@ export default function ViewDeckCards({ name, imageMap, notes, deck, pool, sideb
                     </Grid>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => onClose()} variant='contained'>
+                    <Button onClick={() => onDownload()} startIcon={<SaveAltOutlined />} variant='outlined'>
+                        Download
+                    </Button>
+                    <Button onClick={() => onClose()} startIcon={<Close />} variant='contained'>
                         {Dictionary("cancel", "Close")}
                     </Button>
                 </DialogActions>
