@@ -154,7 +154,8 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
     const hideDeckSelection = roomData?.arda === true;
     const [errorMessage, setErrorMessage] = React.useState("");
     const [snachMessage, setSnachMessage] = React.useState("");
-    const [showCardList, setShowCardList] = React.useState<any>(null)
+    const [showCardList, setShowCardList] = React.useState<DeckCards|null>(null)
+    const [showCardDeckName, setShowCardDeckName] = React.useState("");
 
     const [showCustomDeck, setShowCustomDeck] = React.useState(false);
     const [textPool, setTextPool] = React.useState("");
@@ -273,11 +274,11 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
         }
     }
 
-    const viewDeckById = function (deckid: string) {
-        if (deckid === "") {
+    const viewDeckById = function (deckid: string, name:string) {
+        if (!deckid)
             return;
-        }
 
+        setShowCardDeckName(name);
         const val = CachedDecks[deckid];
         if (val) {
             setShowCardList(val);
@@ -450,7 +451,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
                             {currentDeckId === _deckid ? "Selected" : "Select"}
                         </Button>
                         <br/>
-                        <Button onClick={() => { viewDeckId === _deckid ? viewDeckById("") : viewDeckById(_deckid) }} 
+                        <Button onClick={() => { viewDeckId === _deckid ? viewDeckById("", "") : viewDeckById(_deckid, deck.name) }} 
                             title={Dictionary("frontend.decklist.view", "View")}
                             variant='text'
                             startIcon={viewDeckId === _deckid ? <VisibilityIcon /> : <RemoveRedEyeOutlinedIcon />}
@@ -488,7 +489,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
         setCurrentDeckId("custom")
         setCurrentDeckLoaded(deck);
         setSnachMessage("Deck loaded from disk.");
-        viewDeckById("custom");
+        viewDeckById("custom", "");
         setAllowStart(true);
     }
 
@@ -753,6 +754,7 @@ export default function DeckSelection({ selectDeckOpen, setSelectDeckOpen, room,
                 </Grid>
                 {showCardList !== null && (
                     <ViewDeckCards
+                        name={showCardDeckName}
                         imageMap={showCardList.images}
                         notes={showCardList.notes}
                         deck={showCardList.deck}

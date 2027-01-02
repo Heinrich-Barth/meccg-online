@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import { Grid } from '@mui/material';
+import { Grid, Typography } from '@mui/material';
 import Dictionary from './Dictionary';
 import FetchCards, { CardData, CardImageMap, FetchCardImages } from "../operations/FetchCards";
 import { DeckCardsEntry } from '../application/Types';
@@ -37,20 +37,30 @@ const renderNotes = function(text:string)
     return (<Grid size={{xs:12}}>{res}</Grid>);
 }
 
-const RenderDeckListSectionPart = function(props: { list:DeckCardEntry[], title:string, basekey:string })
+const RenderDeckListSectionPart = function(props: { list:DeckCardEntry[], title:string, basekey:string, singleRow?: boolean })
 {
     if (props.list.length === 0)
-        return <></>;
+    {
+        if (!props.title || props.singleRow)
+            return <React.Fragment />;
+
+        return <React.Fragment>
+            <h3>{props.title}</h3>
+            <ul>
+                <li>-</li>
+            </ul>
+        </React.Fragment>
+    }
     
-    return <>
-        {props.title && (<h3>{props.title}</h3>)}
+    return <React.Fragment>
+        {props.title && (<h3>{props.title} ({props.list.reduce((sum, item) => sum + item.count, 0)})</h3>)}
         <ul>
             {props.list.map((e,i) => <li key={props.basekey + i}>{e.count} {e.code}</li>)}
         </ul>
-    </>
+    </React.Fragment>
 }
 
-const RenderDeckListSection = function(props: { list:DeckCardEntry[], title:string, group?:boolean})
+const RenderDeckListSection = function(props: { list:DeckCardEntry[], title:string, group?:boolean, multiCol?:boolean})
 {
     if (props.list.length === 0)
         return <></>;
@@ -60,22 +70,52 @@ const RenderDeckListSection = function(props: { list:DeckCardEntry[], title:stri
     const res:DeckCardEntry[] = !props.group ? [] : props.list.filter(a => a.type === "Resource");
     const haz:DeckCardEntry[] = !props.group ? [] : props.list.filter(a => a.type === "Hazard");
 
-    return <Grid size={{xs:12, sm:6, md:4, lg:3}}>
-        <h2>{props.title}</h2>
-        <RenderDeckListSectionPart basekey={props.title+"c"} title="Characters" list={chars} />
-        <RenderDeckListSectionPart basekey={props.title+"r"} title="Resources" list={res} />
-        <RenderDeckListSectionPart basekey={props.title+"h"} title="Hazards" list={haz} />
-        <RenderDeckListSectionPart basekey={props.title+"o"} title="" list={other} />
-    </Grid>
+    if (!props.multiCol)
+    {
+        return <Grid size={{xs:12, sm:6, md:4, lg:3}}>
+            <h2>{props.title}</h2>
+            <RenderDeckListSectionPart basekey={props.title+"c"} title="Characters" list={chars} singleRow={true} />
+            <RenderDeckListSectionPart basekey={props.title+"r"} title="Resources" list={res} singleRow={true} />
+            <RenderDeckListSectionPart basekey={props.title+"h"} title="Hazards" list={haz} singleRow={true} />
+            <RenderDeckListSectionPart basekey={props.title+"o"} title="" list={other} singleRow={true} />
+        </Grid>
+    }
+    else
+    {
+        return <Grid container size={{xs:12, sm:6, md:8, lg:9}} 
+        sx={{
+            justifyContent: "flex-start",
+            alignItems: "flex-start",
+            alignContent: "flex-start"
+        }}
+        >
+            <Grid size={{ xs:12 }}>
+                <h2>{props.title}</h2>
+            </Grid>
+            <Grid size={{ xs:12, sm: 4 }} style={{ }}>
+                <RenderDeckListSectionPart basekey={props.title+"c"} title="Characters" list={chars} />
+            </Grid>
+            <Grid size={{ xs:12, sm: 4 }}>
+                <RenderDeckListSectionPart basekey={props.title+"r"} title="Resources" list={res} />
+            </Grid>
+            <Grid size={{ xs:12, sm: 4 }}>
+                <RenderDeckListSectionPart basekey={props.title+"h"} title="Hazards" list={haz} />
+            </Grid>
+            {other.length > 0 && <Grid size={{ xs:12 }}>
+                    <RenderDeckListSectionPart basekey={props.title+"o"} title="" list={other} />
+                </Grid>
+            }
+        </Grid>
+    }
 }
 
 const RenderDeckList = function(props: { pool:DeckCardEntry[], deck:DeckCardEntry[], sideboard:DeckCardEntry[], sites:DeckCardEntry[]})
 {
     return <React.Fragment>
-        <RenderDeckListSection title="Pool" list={props.pool} group={true} />
-        <RenderDeckListSection title="Deck" list={props.deck} group={true} />
-        <RenderDeckListSection title="Sideboard" list={props.sideboard} group={true} />
-        <RenderDeckListSection title="Sites" list={props.sites} group={false} />
+        <RenderDeckListSection title="Pool" list={props.pool} group={true} multiCol={false} />
+        <RenderDeckListSection title="Deck" list={props.deck} group={true}  multiCol={true} />
+        <RenderDeckListSection title="Sideboard" list={props.sideboard} group={true} multiCol={true} />
+        <RenderDeckListSection title="Sites" list={props.sites} group={false} multiCol={false} />
     </React.Fragment>
 
 }
@@ -162,7 +202,7 @@ type DeckCardEntry = {
     image: string;
 }
 
-export default function ViewDeckCards({ imageMap, notes, deck, pool, sideboard, sites, onClose }: { imageMap: any, notes:string, deck:DeckCardsEntry, pool:DeckCardsEntry, sideboard:DeckCardsEntry, sites:DeckCardsEntry, onClose: Function }) {
+export default function ViewDeckCards({ name, imageMap, notes, deck, pool, sideboard, sites, onClose }: { imageMap: any, notes:string, deck:DeckCardsEntry, pool:DeckCardsEntry, sideboard:DeckCardsEntry, sites:DeckCardsEntry, onClose: Function, name:string }) {
 
     const [, setCardData] = React.useState<CardDataMap>({ });
     const [sectionPool, setSectionPool] = React.useState<DeckCardEntry[]>([]);
@@ -217,6 +257,9 @@ export default function ViewDeckCards({ imageMap, notes, deck, pool, sideboard, 
                 <DialogContent>
                     <RenderCardPreview image={previewCard?.image??""} left={previewCard?.left===true} />
                     <Grid container>
+                        <Grid size={{xs:12}}>
+                            <h1>{name}</h1>
+                        </Grid>
                         <RenderDeckList 
                             deck={secionDeck}
                             pool={sectionPool}

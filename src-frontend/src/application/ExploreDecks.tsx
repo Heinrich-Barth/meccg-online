@@ -59,12 +59,14 @@ export default function ExploreDecks() {
     const [viewDeckId, setViewDeckId] = React.useState("");
     const [currentDeckGroup, setCurrentDeckGroup] = React.useState("");
     const [showCardList, setShowCardList] = React.useState<DeckCards|null>(null)
+    const [showCardDeckName, setShowCardDeckName] = React.useState("");
 
-    const viewDeckById = function (deckid: string) {
+    const viewDeckById = function (deckid: string, name = "") {
         if (deckid === "") {
             return;
         }
 
+        setShowCardDeckName(name);
         const val = CachedDecks[deckid];
         if (val) {
             setShowCardList(val);
@@ -121,7 +123,7 @@ export default function ExploreDecks() {
                     </Grid>
                     <Grid size={{xs:1}} sx={{ alignContent:"center", paddingRight: "1em" }}>
                         <Button 
-                            onClick={() => { viewDeckId === _deckid ? viewDeckById("") : viewDeckById(_deckid) }}
+                            onClick={() => { viewDeckId === _deckid ? viewDeckById("") : viewDeckById(_deckid, key) }}
                             className='buttonLeft'
                             variant='contained'
                             startIcon={viewDeckId === _deckid ? <VisibilityIcon /> : <RemoveRedEyeOutlinedIcon />}
@@ -207,6 +209,7 @@ export default function ExploreDecks() {
             </Grid>
             {showCardList !== null && (
                 <ViewDeckCards
+                    name={showCardDeckName}
                     imageMap={showCardList.images}
                     notes={showCardList.notes}
                     deck={showCardList.deck}
